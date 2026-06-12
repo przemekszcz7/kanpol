@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kan-Pol | Profesjonalne Usługi Transportowe i HDS Sokołów Małopolski</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/7NJyhkjQ/603879924-122097170469183863-889900709222095962-n.jpg">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------------------
+       COOP STYLING & INDUSTRIAL DESIGN SHEET
+       KAN-POL TRANSPORT & HDS SOKOŁÓW MAŁOPOLSKI
+       ------------------------------------------------------------------------- */
+    :root {
+      --navy: #0d1a2e;
+      --navy-mid: #112240;
+      --navy-light: #1a3050;
+      --navy-deep: #060d18;
+      --yellow: #f5c518;
+      --yellow-dark: #d4a800;
+      --silver: #c8d4e0;
+      --silver-dark: #8fa3b8;
+      --white: #f0f4f8;
+      --white-pure: #ffffff;
+      --dark-text: #0a1520;
+      --gray-text: #4a5d73;
+      --transition-speed: 0.35s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important; /* Strict industrial design constraint: Everything sharp */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+      background-color: var(--navy-deep);
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: var(--white);
+      line-height: 1.75;
+      background-color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--navy-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--navy-light);
+      border: 2px solid var(--navy-deep);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--yellow);
+    }
+
+    /* Typographic Hierarchy */
+    h1, h2, h3, h4, .font-rajdhani {
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      line-height: 0.95;
+      color: var(--white-pure);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.1;
+      color: var(--white-pure);
+    }
+
+    h3 {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: var(--white-pure);
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle-spec {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--silver);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      color: var(--silver);
+      font-weight: 400;
+    }
+
+    /* Global Layout Helpers & Grids */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .section-padding {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+      }
+    }
+
+    /* Grid BG Patterns (CSS Drawings) */
+    .light-grid-bg {
+      background-color: var(--white);
+      background-image: radial-gradient(var(--navy) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--dark-text);
+    }
+
+    .dark-grid-bg {
+      background-color: var(--navy);
+      background-image: radial-gradient(rgba(245, 197, 24, 0.03) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    /* Buttons & Touch Targets */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2.2rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
+      min-height: 50px;
+    }
+
+    .btn-yellow {
+      background-color: var(--yellow);
+      color: var(--dark-text);
+    }
+
+    .btn-yellow:hover {
+      background-color: var(--white-pure);
+      color: var(--dark-text);
+      box-shadow: 0 0 15px rgba(245, 197, 24, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white-pure);
+      border: 2px solid var(--white-pure);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white-pure);
+      color: var(--navy);
+    }
+
+    /* Section Separators - Heavy Chassis Marking Motif */
+    .chassis-divider {
+      position: relative;
+      height: 4px;
+      background-color: var(--navy-deep);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .chassis-divider::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background-color: var(--yellow);
+    }
+
+    /* Header & Navigation */
+    .navbar {
+      background-color: var(--navy);
+      border-bottom: 3px solid var(--yellow);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      height: 80px;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 48px;
+      width: 48px;
+      object-fit: cover;
+      border: 1.5px solid var(--yellow);
+    }
+
+    .logo-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-brand {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--white-pure);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style-type: none;
+      height: 100%;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color var(--transition-speed) ease;
+    }
+
+    .nav-link:hover {
+      color: var(--yellow);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--yellow);
+      transition: width var(--transition-speed) ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Hamburger Menu */
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      z-index: 1001;
+    }
+
+    .menu-btn span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: var(--white);
+      transition: all var(--transition-speed) ease;
+    }
+
+    /* Hamburger transformation when active */
+    .menu-btn.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+      background-color: var(--yellow);
+    }
+    .menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-btn.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+      background-color: var(--yellow);
+    }
+
+    .mobile-dropdown {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 80px);
+      background-color: var(--navy);
+      border-bottom: 3px solid var(--yellow);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      padding: 3rem 2rem;
+      gap: 2rem;
+      list-style: none;
+      transform: translateY(-100%);
+      transition: transform var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
+      visibility: hidden;
+    }
+
+    .mobile-dropdown.active {
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .mobile-nav-link {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white-pure);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-left: 3px solid transparent;
+      padding-left: 1rem;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      color: var(--yellow);
+      border-left-color: var(--yellow);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-btn {
+        display: flex;
+      }
+    }
+
+
+    /* -------------------------------------------------------------------------
+       SECTION 1: HERO
+       ------------------------------------------------------------------------- */
+    .hero-section {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background-image: linear-gradient(rgba(13, 26, 46, 0.72), rgba(13, 26, 46, 0.94)),
+                        url('https://i.ibb.co/vvqffKHk/605287718-122097242313183863-5181380507905576194-n-1.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      background-attachment: fixed;
+      padding-top: 120px;
+      padding-bottom: 0; /* Marquee holds the bottom boundary */
+    }
+
+    .hero-line-decor {
+      position: absolute;
+      top: 100px;
+      left: 1.5rem;
+      height: 4px;
+      width: 80px;
+      background-color: var(--yellow);
+    }
+
+    @media (min-width: 1280px) {
+      .hero-line-decor {
+        left: calc((100vw - 1280px) / 2 + 1.5rem);
+      }
+    }
+
+    .hero-content {
+      margin-bottom: 4rem;
+    }
+
+    .hero-h1-l1 {
+      color: var(--yellow);
+      font-size: clamp(3.5rem, 11vw, 8rem);
+      text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .hero-h1-l2 {
+      color: var(--white-pure);
+      font-size: clamp(1.8rem, 5.5vw, 4rem);
+      margin-top: -0.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      max-width: 750px;
+      margin-bottom: 2.5rem;
+      color: var(--silver);
+    }
+
+    /* Stat Badges Row */
+    .hero-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-stat-badge {
+      background: rgba(13, 26, 46, 0.8);
+      border-left: 4px solid var(--yellow);
+      border-top: 1px solid rgba(200, 212, 224, 0.15);
+      border-right: 1px solid rgba(200, 212, 224, 0.15);
+      border-bottom: 1px solid rgba(200, 212, 224, 0.15);
+      padding: 1rem 1.75rem;
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+    }
+
+    .hero-stat-number {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white-pure);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.15rem;
+    }
+
+    .hero-stat-unit {
+      color: var(--yellow);
+      font-size: 1.5rem;
+    }
+
+    .hero-stat-label {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--silver-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    /* Marquee elements */
+    .marquee-chassis {
+      margin-top: auto;
+      background-color: var(--navy-deep);
+      border-top: 2px solid var(--yellow);
+      height: 48px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+    }
+
+    .marquee-text {
+      display: inline-flex;
+      animation: marqueeAnimation 35s linear infinite;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--white-pure);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .marquee-item {
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .marquee-item::after {
+      content: ' • ';
+      color: var(--yellow);
+      margin-left: 2rem;
+    }
+
+    @keyframes marqueeAnimation {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+
+    /* -------------------------------------------------------------------------
+       SECTION 2: O FIRMIE
+       ------------------------------------------------------------------------- */
+    .about-section {
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr 1.2fr;
+        gap: 5rem;
+      }
+    }
+
+    /* Left col stacks cards */
+    .about-cards-stacked {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .about-num-card {
+      background-color: var(--white-pure);
+      border-left: 5px solid var(--yellow);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 10px 30px rgba(13, 26, 46, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      transition: transform var(--transition-speed) ease;
+    }
+
+    .about-num-card:hover {
+      transform: translateX(8px);
+    }
+
+    .about-num-val {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.8rem, 4vw, 4rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 130px;
+    }
+
+    .about-num-label {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--gray-text);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Right column content text */
+    .about-content-right h2 {
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-body-text {
+      color: var(--gray-text);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-features-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .about-features-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      background-color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-box svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: var(--dark-text);
+      stroke-width: 3.5;
+    }
+
+    .feature-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+    }
+
+
+    /* -------------------------------------------------------------------------
+       SECTION 3: FLOTA (CRITICAL SECTION WITH TECH SPEC CARDS)
+       ------------------------------------------------------------------------- */
+    .fleet-section {
+      background-color: var(--navy);
+    }
+
+    .section-header-center {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-header-center p {
+      max-width: 600px;
+      margin: 1.5rem auto 0;
+    }
+
+    .fleet-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+      margin-bottom: 5rem;
+    }
+
+    /* Spec card structure */
+    .fleet-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(200, 212, 224, 0.15);
+      border-top: 4px solid var(--yellow);
+      background-color: var(--navy-mid);
+      width: 100%;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .fleet-card {
+        flex-direction: row;
+        min-height: 480px;
+      }
+    }
+
+    /* Photo column */
+    .fleet-photo-wrapper {
+      position: relative;
+      flex: 1.2;
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .fleet-photo-wrapper {
+        min-height: 100%;
+        max-width: 480px;
+        flex: 0 0 450px;
+      }
+    }
+
+    .fleet-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .fleet-card:hover .fleet-photo {
+      transform: scale(1.04);
+    }
+
+    /* Spec sheet right side column*/
+    .fleet-spec-wrapper {
+      flex: 1.5;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 640px) {
+      .fleet-spec-wrapper {
+        padding: 1.5rem;
+      }
+    }
+
+    .fleet-card-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: var(--yellow);
+      color: var(--dark-text);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      letter-spacing: 0.05em;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-pill {
+      font-size: 0.6rem;
+      background-color: var(--navy);
+      color: var(--yellow);
+      padding: 0.15rem 0.4rem;
+      font-weight: 700;
+    }
+
+    .fleet-card-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .fleet-card-header h3 {
+      font-size: 2.2rem;
+      line-height: 1.1;
+    }
+
+    .fleet-card-header .subtitle-spec {
+      margin-top: 0.25rem;
+    }
+
+    .tech-divider {
+      height: 1px;
+      background-color: rgba(200, 212, 224, 0.15);
+      width: 100%;
+      margin: 1.5rem 0;
+      position: relative;
+    }
+
+    .tech-divider::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      height: 3px;
+      width: 40px;
+      background-color: var(--yellow);
+    }
+
+    /* Technical parameters grid */
+    .spec-sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 550px) {
+      .spec-sheet-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 2rem;
+      }
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px dashed rgba(200,212,224,0.1);
+      padding-bottom: 0.5rem;
+    }
+
+    .spec-label {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--silver-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.2rem;
+    }
+
+    .spec-value {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white-pure);
+    }
+
+    .spec-value em {
+      color: var(--yellow);
+      font-style: normal;
+    }
+
+    .fleet-card-description {
+      font-size: 0.9rem;
+      color: var(--silver);
+      margin-bottom: 1.75rem;
+    }
+
+    .fleet-card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--yellow);
+      text-decoration: none;
+      transition: color var(--transition-speed) ease;
+      position: relative;
+      align-self: flex-start;
+    }
+
+    .fleet-card-action:hover {
+      color: var(--white-pure);
+    }
+
+    .fleet-card-action svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      transition: transform var(--transition-speed) ease;
+    }
+
+    .fleet-card-action:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Fleet bottom helpline box */
+    .fleet-help-box {
+      border: 1px solid rgba(245, 197, 24, 0.3);
+      padding: 3rem;
+      background-color: var(--navy-mid);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    @media (min-width: 900px) {
+      .fleet-help-box {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .fleet-help-text h4 {
+      font-size: 1.6rem;
+      color: var(--white-pure);
+      margin-bottom: 0.5rem;
+    }
+
+
+    /* -------------------------------------------------------------------------
+       SECTION 4: USŁUGI (Services Blocks)
+       ------------------------------------------------------------------------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .service-card {
+      background-color: var(--white-pure);
+      padding: 3rem 2.5rem;
+      box-shadow: 0 10px 30px rgba(13, 26, 46, 0.05);
+      border-left: 5px solid var(--navy-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: all var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -5px;
+      width: 5px;
+      height: 100%;
+      background-color: var(--yellow);
+      transform: scaleY(0);
+      transition: transform var(--transition-speed) ease;
+      transform-origin: top;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(13, 26, 46, 0.09);
+    }
+
+    .service-card:hover::after {
+      transform: scaleY(1);
+    }
+
+    .service-head-line {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .service-desc {
+      color: var(--gray-text);
+      font-size: 0.98rem;
+    }
+
+
+    /* -------------------------------------------------------------------------
+       SECTION 5: KONTAKT
+       ------------------------------------------------------------------------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 5rem;
+      }
+    }
+
+    /* Left details column */
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .phone-highlight {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .phone-num-link {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--yellow);
+      text-decoration: none;
+      line-height: 1;
+      transition: color var(--transition-speed) ease;
+      display: inline-block;
+    }
+
+    .phone-num-link:hover {
+      color: var(--white-pure);
+    }
+
+    .contact-list-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item-channel {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .channel-icon {
+      background-color: var(--navy-mid);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(200, 212, 224, 0.15);
+      flex-shrink: 0;
+    }
+
+    .channel-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--yellow);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .channel-link {
+      font-size: 1.1rem;
+      color: var(--white-pure);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition-speed) ease;
+    }
+
+    .channel-link:hover {
+      color: var(--yellow);
+    }
+
+    .channel-text {
+      font-size: 1.05rem;
+      color: var(--silver);
+    }
+
+    /* Right Quick valuation spec guide */
+    .contact-info-panel {
+      background-color: var(--navy-mid);
+      border-top: 4px solid var(--yellow);
+      border-left: 1px solid rgba(200, 212, 224, 0.15);
+      border-right: 1px solid rgba(200, 212, 224, 0.15);
+      border-bottom: 1px solid rgba(200, 212, 224, 0.15);
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 640px) {
+      .contact-info-panel {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    .contact-info-panel h3 {
+      font-size: 1.8rem;
+    }
+
+    .contact-checklist {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 500;
+      color: var(--white-pure);
+    }
+
+    .contact-bullets-bullet {
+      width: 8px;
+      height: 8px;
+      background-color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+
+    /* -------------------------------------------------------------------------
+       SECTION 6: FOOTER
+       ------------------------------------------------------------------------- */
+    .footer {
+      background-color: var(--navy-deep);
+      padding-top: 5rem;
+      padding-bottom: 2rem;
+      border-top: 1px solid rgba(200, 212, 224, 0.1);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-col h4 {
+      font-size: 1.3rem;
+      color: var(--white-pure);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-brand {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.8rem;
+      color: var(--yellow);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand-sub {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.75rem;
+      color: var(--silver-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-address-block {
+      margin-top: 1.5rem;
+      color: var(--silver-dark);
+      font-size: 0.9rem;
+    }
+
+    .footer-address-block p {
+      color: var(--silver-dark);
+    }
+
+    .footer-contact-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-contact-item a {
+      color: var(--silver);
+      text-decoration: none;
+      transition: color var(--transition-speed) ease;
+    }
+
+    .footer-contact-item a:hover {
+      color: var(--yellow);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(200, 212, 224, 0.1);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+      }
+    }
+
+    .footer-bottom-text {
+      font-size: 0.8rem;
+      color: var(--silver-dark);
+      text-align: center;
+    }
+
+
+    /* -------------------------------------------------------------------------
+       INTERSECTION OBSERVER SCROLL ANIMATIONS
+       ------------------------------------------------------------------------- */
+    .reveal {
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .reveal-left {
+      transform: translateX(-50px);
+    }
+
+    .reveal-right {
+      transform: translateX(50px);
+    }
+
+    .reveal-up {
+      transform: translateY(40px);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    /* Accessibility optimization: disables animations if system requested reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .marquee-text {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       NAVIGATION BAR
+       ========================================================================= -->
+  <nav class="navbar" id="top-nav">
+    <div class="container nav-container">
+      
+      <!-- Logo BRAND -->
+      <a href="#hero" class="logo-container" id="logo-branding-link">
+        <img src="https://i.ibb.co/7NJyhkjQ/603879924-122097170469183863-889900709222095962-n.jpg" alt="Kan-Pol Logo" class="logo-img">
+        <div class="logo-text-group">
+          <span class="logo-brand">KAN-POL</span>
+          <span class="logo-sub">TRANSPORT HDS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="#o-firmie" class="nav-link">O firmie</a></li>
+        <li><a href="#nasza-flota" class="nav-link">Flota</a></li>
+        <li><a href="#uslugi" class="nav-link">Usługi</a></li>
+        <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+      </ul>
+
+      <!-- Hamburger Action -->
+      <button class="menu-btn" id="mobile-menu-trigger" aria-label="Także menu mobilne">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Navigation -->
+  <ul class="mobile-dropdown" id="mobile-navigation-dropdown">
+    <li><a href="#o-firmie" class="mobile-nav-link">O firmie</a></li>
+    <li><a href="#nasza-flota" class="mobile-nav-link">Flota</a></li>
+    <li><a href="#uslugi" class="mobile-nav-link">Usługi</a></li>
+    <li><a href="#kontakt" class="mobile-nav-link">Kontakt</a></li>
+  </ul>
+
+
+  <!-- =========================================================================
+       SECTION 1: HERO CONTAINER
+       ========================================================================= -->
+  <header class="hero-section" id="hero">
+    <div class="hero-line-decor"></div>
+    
+    <div class="container">
+      <div class="hero-content">
+        
+        <span class="eyebrow" id="hero-eyebrow">Sokołów Małopolski — Transport Profesjonalny</span>
+        <h1 class="hero-h1-l1">KAN-POL</h1>
+        <h2 class="hero-h1-l2">USŁUGI TRANSPORTOWE HDS</h2>
+        
+        <p class="hero-sub">Naczepy, platformy i pojazdy z mechanicznym żurawiem HDS — transport ciężki i specjalistyczny, naczepy do 26 ton, udźwig żurawi do 4,5 tony.</p>
+        
+        <!-- Quick Technical Stat Badges -->
+        <div class="hero-stats-row">
+          
+          <div class="hero-stat-badge">
+            <div class="hero-stat-number">
+              <span class="count" data-target="26">0</span> <span class="hero-stat-unit">T</span>
+            </div>
+            <div class="hero-stat-label">Max masa ładunku</div>
+          </div>
+          
+          <div class="hero-stat-badge">
+            <div class="hero-stat-number">
+              <span class="count" data-target="4.5">0</span> <span class="hero-stat-unit">T</span>
+            </div>
+            <div class="hero-stat-label">Udźwig HDS</div>
+          </div>
+          
+          <div class="hero-stat-badge">
+            <div class="hero-stat-number">
+              <span class="count" data-target="12.5">0</span> <span class="hero-stat-unit">M</span>
+            </div>
+            <div class="hero-stat-label">Maksymalny wysięg</div>
+          </div>
+
+        </div>
+
+        <!-- Call to Actions -->
+        <div class="hero-cta-group">
+          <a href="tel:609088064" class="btn btn-yellow">Zadzwoń: 609 088 064</a>
+          <a href="mailto:piotr@kanpol.com.pl" class="btn btn-outline">Napisz do nas</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Retro chassis scrolling text marquee -->
+    <div class="marquee-chassis">
+      <div class="marquee-wrapper">
+        <div class="marquee-text">
+          <div class="marquee-item">TRANSPORT NACZEPAMI</div>
+          <div class="marquee-item">PLATFORMY</div>
+          <div class="marquee-item">HDS</div>
+          <div class="marquee-item">SOKOŁÓW MAŁOPOLSKI</div>
+          <div class="marquee-item">ŁADUNKI DO 26 TON</div>
+          <div class="marquee-item">HDS DO 4,5 TONY</div>
+          
+          <!-- Duplicated for repeating continuity -->
+          <div class="marquee-item">TRANSPORT NACZEPAMI</div>
+          <div class="marquee-item">PLATFORMY</div>
+          <div class="marquee-item">HDS</div>
+          <div class="marquee-item">SOKOŁÓW MAŁOPOLSKI</div>
+          <div class="marquee-item">ŁADUNKI DO 26 TON</div>
+          <div class="marquee-item">HDS DO 4,5 TONY</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- =========================================================================
+       SECTION 2: O FIRMIE (Clean Grid Section)
+       ========================================================================= -->
+  <section class="about-section light-grid-bg section-padding" id="o-firmie">
+    <div class="container bg-decoration-relative">
+      
+      <div class="about-grid">
+        
+        <!-- Left Column: Big key technical stat blocks -->
+        <div class="about-cards-stacked reveal reveal-left">
+          
+          <div class="about-num-card">
+            <div class="about-num-val">26 T</div>
+            <div class="about-num-label">Maksymalna waga przewożonego towaru naczepą i przyczepą</div>
+          </div>
+
+          <div class="about-num-card">
+            <div class="about-num-val">4,5 T</div>
+            <div class="about-num-label">Maksymalny udźwig żurawia HDS przy krótkiej kolumnie</div>
+          </div>
+
+          <div class="about-num-card">
+            <div class="about-num-val">12,5 M</div>
+            <div class="about-num-label">Maksymalny stopień wysięgu długości hydraulicznej HDS</div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Context story and lists -->
+        <div class="about-content-right reveal reveal-right">
+          <span class="eyebrow">O FIRMIE</span>
+          <h2>TRANSPORT I HDS NA NAJWYŻSZYM POZIOMIE</h2>
+          
+          <p class="about-body-text">
+            Kan-Pol to firma transportowa specjalizująca się w przewozie towarów naczepami i platformami o maksymalnej masie do 26 ton oraz usługach HDS z udźwigiem do 4,5 tony. Działamy z Sokołowa Małopolskiego, obsługując klientów w całej Polsce. Dysponujemy flotą sprawdzonych pojazdów — Iveco Daily, Mercedes Atego i Scania — każdy wyposażony w żuraw HDS o różnych parametrach, dopasowanych do potrzeb zlecenia.
+          </p>
+
+          <div class="about-features-container">
+            
+            <div class="about-feature">
+              <div class="check-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17L4 12" stroke="currentColor"/>
+                </svg>
+              </div>
+              <span class="feature-text">Transport naczepami i platformami — max. 26 ton</span>
+            </div>
+
+            <div class="about-feature">
+              <div class="check-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17L4 12" stroke="currentColor"/>
+                </svg>
+              </div>
+              <span class="feature-text">Usługi HDS — udźwig do 4500 kg, wysięg do 12,5 m</span>
+            </div>
+
+            <div class="about-feature">
+              <div class="check-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17L4 12" stroke="currentColor"/>
+                </svg>
+              </div>
+              <span class="feature-text">Flota 3 pojazdów o różnych ładownościach</span>
+            </div>
+
+            <div class="about-feature">
+              <div class="check-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17L4 12" stroke="currentColor"/>
+                </svg>
+              </div>
+              <span class="feature-text">Szybka wycena i elastyczne terminy</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Heavy chassis separator -->
+  <div class="chassis-divider"></div>
+
+
+  <!-- =========================================================================
+       SECTION 3: FLOTA (CRITICAL SECTION - SPEC CARDS AS SPEC SHEET)
+       ========================================================================= -->
+  <section class="fleet-section dark-grid-bg section-padding" id="nasza-flota">
+    <div class="container">
+      
+      <div class="section-header-center reveal reveal-up">
+        <span class="eyebrow">Nasza flota</span>
+        <h2>POJAZDY I SPECYFIKACJA TECHNICZNA</h2>
+        <p>Trzy wyspecjalizowane jednostki. Różne zastosowania konstrukcyjne. Jedno kompleksowe rozwiązanie logistyczne dla Twojego ładunku.</p>
+      </div>
+
+      <div class="fleet-stack">
+        
+        <!-- CARD 1: IVECO DAILY -->
+        <div class="fleet-card reveal reveal-up">
+          
+          <div class="fleet-photo-wrapper">
+            <span class="fleet-card-badge">IVECO DAILY</span>
+            <img src="https://i.ibb.co/xSvdFHDr/605263430-122097203607183863-4178512302605062349-n-2.jpg" alt="Iveco Daily Kan-Pol" class="fleet-photo" loading="lazy">
+          </div>
+
+          <div class="fleet-spec-wrapper">
+            <div>
+              <div class="fleet-card-header">
+                <h3>Iveco Daily</h3>
+                <span class="subtitle-spec">Lekki pojazd z mechanicznym żurawiem HDS</span>
+              </div>
+              
+              <div class="tech-divider"></div>
+
+              <div class="spec-sheet-grid">
+                
+                <div class="spec-item">
+                  <span class="spec-label">Ładowność skrzyni</span>
+                  <span class="spec-value">3 600 kg</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Szerokość skrzyni ładunkowej</span>
+                  <span class="spec-value">225 cm</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Długość skrzyni ładunkowej</span>
+                  <span class="spec-value">450 cm</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Udźwig hydraulicznego HDS</span>
+                  <span class="spec-value"><em>1 500 kg</em></span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Zasięg ramienia HDS</span>
+                  <span class="spec-value"><em>5 m</em> od kolumny</span>
+                </div>
+
+              </div>
+            </div>
+
+            <div>
+              <p class="fleet-card-description">Idealny do: szybkiego transportu lżejszych materiałów budowlanych na euro-paletach, sprawnego załadunku w wąskich wjazdach miejskich, precyzyjnego montażu na ograniczonej przestrzeni.</p>
+              <a href="mailto:piotr@kanpol.com.pl?subject=Zapytanie: Iveco Daily" class="fleet-card-action">
+                Zapytaj o dostępność 
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CARD 2: SCANIA (FLAGSHIP) -->
+        <div class="fleet-card reveal reveal-up">
+          
+          <div class="fleet-photo-wrapper">
+            <span class="fleet-card-badge">SCANIA <span class="badge-pill">FLAGSHIP</span></span>
+            <img src="https://i.ibb.co/pjBjvxsv/601847871-122097184665183863-4616971310511652692-n.jpg" alt="Scania Kan-Pol" class="fleet-photo" loading="lazy">
+          </div>
+
+          <div class="fleet-spec-wrapper">
+            <div>
+              <div class="fleet-card-header">
+                <h3>Scania</h3>
+                <span class="subtitle-spec">Ciężki zestaw z przyczepą skrzyniową i mocnym HDS</span>
+              </div>
+              
+              <div class="tech-divider"></div>
+
+              <div class="spec-sheet-grid">
+                
+                <div class="spec-item">
+                  <span class="spec-label">Ładowność pojazdu (Ciągnik)</span>
+                  <span class="spec-value">10 500 kg</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Ładowność przyczepy skrzyniowej</span>
+                  <span class="spec-value">9 500 kg</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Łączny tonaż ładunkowy</span>
+                  <span class="spec-value"><em>20 000 kg</em></span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Wymiary skrzyni ciągnika</span>
+                  <span class="spec-value">245 × 670 cm</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Wymiary skrzyni przyczepy</span>
+                  <span class="spec-value">245 × 730 cm</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Udźwig hydraulicznego HDS</span>
+                  <span class="spec-value"><em>4 500 kg</em></span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Zasięg ramienia HDS</span>
+                  <span class="spec-value"><em>12,5 m</em> od kolumny</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Udźwig na max wysięgu (12,5m)</span>
+                  <span class="spec-value"><em>1 380 kg</em></span>
+                </div>
+
+              </div>
+            </div>
+
+            <div>
+              <p class="fleet-card-description">Idealny do: kompleksowych dostaw dużych i ciężkich maszynerii przemysłowych, hurtowego zaopatrzenia składów budowlanych (silka, beton, pustak), manipulacji ładunkami na znacznych wysokościach lub odległościach (podawanie dźwigiem na wysięgu).</p>
+              <a href="mailto:piotr@kanpol.com.pl?subject=Zapytanie: Scania" class="fleet-card-action">
+                Zapytaj o dostępność 
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CARD 3: MERCEDES ATEGO -->
+        <div class="fleet-card reveal reveal-up">
+          
+          <div class="fleet-photo-wrapper">
+            <span class="fleet-card-badge">MERCEDES ATEGO</span>
+            <img src="https://i.ibb.co/9mdGkySN/605298966-122097182817183863-5506328938454976458-n.jpg" alt="Mercedes Atego Kan-Pol" class="fleet-photo" loading="lazy">
+          </div>
+
+          <div class="fleet-spec-wrapper">
+            <div>
+              <div class="fleet-card-header">
+                <h3>Mercedes Atego</h3>
+                <span class="subtitle-spec">Średnia klasa gabarytowa z uniwersalnym żurawiem HDS</span>
+              </div>
+              
+              <div class="tech-divider"></div>
+
+              <div class="spec-sheet-grid">
+                
+                <div class="spec-item">
+                  <span class="spec-label">Ładowność skrzyni</span>
+                  <span class="spec-value">7 600 kg</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Skrzynia ładunkowa</span>
+                  <span class="spec-value">250 × 540 cm</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Udźwig hydraulicznego HDS</span>
+                  <span class="spec-value"><em>2 550 kg</em></span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Długość wysięgu HDS</span>
+                  <span class="spec-value"><em>12 m</em> od kolumny</span>
+                </div>
+
+                <div class="spec-item">
+                  <span class="spec-label">Udźwig na max wysięgu (12m)</span>
+                  <span class="spec-value"><em>730 kg</em></span>
+                </div>
+
+              </div>
+            </div>
+
+            <div>
+              <p class="fleet-card-description">Idealny do: średniej wielkości asortymentu handlowego składu budowlanego, precyzyjnego pozycjonowania płyt drogowych lub studni betonowych, instalacji konstrukcji stalowych na posesjach o trudnym podjeździe.</p>
+              <a href="mailto:piotr@kanpol.com.pl?subject=Zapytanie: Mercedes Atego" class="fleet-card-action">
+                Zapytaj o dostępność 
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Quick helper dialogue contact box -->
+      <div class="fleet-help-box reveal reveal-up">
+        <div class="fleet-help-text">
+          <h4>Nie wiesz, który pojazd dobrać do swojego ładunku?</h4>
+          <p>Osobiście przeanalizujemy wymiary oraz masę ładunku i dobierzemy optymalny transport gwarantujący nienaruszoną dostawę.</p>
+        </div>
+        <a href="tel:609088064" class="btn btn-yellow">Zadzwoń: 609 088 064</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Heavy chassis separator -->
+  <div class="chassis-divider"></div>
+
+
+  <!-- =========================================================================
+       SECTION 4: USŁUGI (Services cards)
+       ========================================================================= -->
+  <section class="services-section light-grid-bg section-padding" id="uslugi">
+    <div class="container">
+      
+      <div class="section-header-center reveal reveal-up">
+        <span class="eyebrow" style="color: var(--navy-light);">ZAKRES USŁUG</span>
+        <h2 style="color: var(--navy);">KOMPLEKSOWY PROCES LOGISTYCZNY</h2>
+        <p style="color: var(--gray-text);">Szybko, sprawnie i o czasie. Gwarantujemy profesjonalny załadunek, zabezpieczenie ładunku pasami i precyzyjny rozładunek żurawiem HDS.</p>
+      </div>
+
+      <div class="services-grid">
+        
+        <!-- SERVICE 1 -->
+        <div class="service-card reveal reveal-up">
+          <div class="service-head-line">
+            <span class="service-icon">🚛</span>
+            <h3 class="service-title">Transport Naczepami</h3>
+          </div>
+          <p class="service-desc">Przewóz ładunków budowlanych, paletowych i materiałów sypkich naczepami o ładowności do 26 ton. Realizujemy zlecenia lokalne oraz dalekobieżne na obszarze całego kraju.</p>
+        </div>
+
+        <!-- SERVICE 2 -->
+        <div class="service-card reveal reveal-up">
+          <div class="service-head-line">
+            <span class="service-icon">🏗️</span>
+            <h3 class="service-title">Platformy Transportowe</h3>
+          </div>
+          <p class="service-desc">Profesjonalny przewóz maszyn rolniczych, maszynerii budowlanej, konstrukcji prefabrykowanych oraz wszelkiego rodzaju ładunków o nietypowych kształtach i ponadnormatywnych gabarytach.</p>
+        </div>
+
+        <!-- SERVICE 3 -->
+        <div class="service-card reveal reveal-up">
+          <div class="service-head-line">
+            <span class="service-icon">🪝</span>
+            <h3 class="service-title">Usługi HDS</h3>
+          </div>
+          <p class="service-desc">Profesjonalny i bezpieczny rozładunek towarów w lokalizacji klienta z użyciem mocnego żurawia zintegrowanego z pojazdem (udźwig do 4.5 tony). Układamy materiały we wskazanych miejscach.</p>
+        </div>
+
+        <!-- SERVICE 4 -->
+        <div class="service-card reveal reveal-up">
+          <div class="service-head-line">
+            <span class="service-icon">📦</span>
+            <h3 class="service-title">Transport Kombinowany</h3>
+          </div>
+          <p class="service-desc">Pełne scalenie usług logistycznych — od dostarczenia pustego pojazdu, przez własny załadunek, po skrupulatny transport i samodzielne zdjęcie towaru na placu budowy. Jeden pojazd, jeden kierowca, zero stresu.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Heavy chassis separator -->
+  <div class="chassis-divider"></div>
+
+
+  <!-- =========================================================================
+       SECTION 5: KONTAKT
+       ========================================================================= -->
+  <section class="contact-section dark-grid-bg section-padding" id="kontakt">
+    <div class="container">
+      
+      <div class="contact-grid">
+        
+        <!-- Left: Quick link details -->
+        <div class="contact-details reveal reveal-left">
+          <div>
+            <span class="eyebrow">KONTAKT</span>
+            <h2>SKONTAKTUJ SIĘ Z NAMI</h2>
+            <p>Szybko odpowiadamy na zapytania telefoniczne oraz mailowe. Siedziba naszej działalności znajduje się w gminie Sokołów Małopolski, skąd wyrusza nasza flota.</p>
+          </div>
+
+          <div class="phone-highlight">
+            <span class="spec-label" style="color: var(--silver-dark)">Zadzwoń bezpośrednio:</span>
+            <a href="tel:609088064" class="phone-num-link">609 088 064</a>
+          </div>
+
+          <div class="contact-list-channels">
+            
+            <div class="contact-item-channel">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <a href="mailto:piotr@kanpol.com.pl" class="channel-link">piotr@kanpol.com.pl</a>
+            </div>
+
+            <div class="contact-item-channel">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <span class="channel-text">ul. Tysiąclecia, Sokołów Małopolski gmina, 36-050</span>
+            </div>
+
+            <div class="contact-item-channel">
+              <div class="channel-icon" style="background-color: #1877f2; border-color: #1877f2;">
+                <!-- Custom Facebook SVG representation -->
+                <svg viewBox="0 0 24 24" style="stroke: #ffffff; fill: #ffffff;">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </div>
+              <a href="https://www.facebook.com/profile.php?id=61585515899678" target="_blank" rel="noreferrer" class="btn btn-yellow" style="padding: 0.5rem 1.2rem; min-height: 44px; font-size: 0.95rem;">
+                Profil Kan-Pol na Facebooku
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Specs checklists guides -->
+        <div class="contact-info-panel reveal reveal-right">
+          <h3>SZYBKA WYCENA</h3>
+          <p style="color: var(--silver)">Jeśli chcesz otrzymać natychmiastową kalkulację kosztów transportu, skontaktuj się z nami, przygotowując następujące informacje:</p>
+          
+          <ul class="contact-checklist">
+            
+            <li class="contact-checklist-item">
+              <span class="contact-bullets-bullet"></span>
+              <span>Dokładny rodzaj oraz przewidywaną wagę ładunku</span>
+            </li>
+
+            <li class="contact-checklist-item">
+              <span class="contact-bullets-bullet"></span>
+              <span>Lokalizację miejsca załadunku oraz rozładunku (trasa)</span>
+            </li>
+
+            <li class="contact-checklist-item">
+              <span class="contact-bullets-bullet"></span>
+              <span>Preferowany termin lub ramy czasowe zlecenia</span>
+            </li>
+
+          </ul>
+
+          <p style="color: var(--silver-dark); font-size: 0.9rem;">Analizujemy parametry natychmiast i przedstawiamy uczciwą ofertę cenową drogą mailową lub telefoniczną.</p>
+          
+          <a href="mailto:piotr@kanpol.com.pl" class="btn btn-outline" style="border-color: var(--yellow); color: var(--yellow);">Napisz do nas teraz</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      
+      <div class="footer-grid">
+        
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <div class="footer-brand">KAN-POL</div>
+          <div class="footer-brand-sub">Usługi Transportowe HDS</div>
+          <div class="footer-address-block">
+            <p>ul. Tysiąclecia</p>
+            <p>gmina Sokołów Małopolski</p>
+            <p>województwo podkarpackie, 36-050</p>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col" style="display: flex; flex-direction: column; justify-content: flex-start;">
+          <h4>Mapa strony</h4>
+          <p style="margin-bottom: 0.5rem;"><a href="#o-firmie" style="color: var(--silver-dark); text-decoration: none;">O firmie i działalności</a></p>
+          <p style="margin-bottom: 0.5rem;"><a href="#nasza-flota" style="color: var(--silver-dark); text-decoration: none;">Nasza flota pojazdów</a></p>
+          <p style="margin-bottom: 0.5rem;"><a href="#uslugi" style="color: var(--silver-dark); text-decoration: none;">Zakres oferowanych usług</a></p>
+          <p><a href="#kontakt" style="color: var(--silver-dark); text-decoration: none;">Skontaktuj się z nami</a></p>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4>Kontakt bezpośredni</h4>
+          <div class="footer-contact-item">
+            Telefon: <a href="tel:609088064" style="font-weight: 600; color: var(--yellow);">609 088 064</a>
+          </div>
+          <div class="footer-contact-item">
+            E-mail: <a href="mailto:piotr@kanpol.com.pl">piotr@kanpol.com.pl</a>
+          </div>
+          <div class="footer-contact-item" style="margin-top: 1rem;">
+            <a href="https://www.facebook.com/profile.php?id=61585515899678" target="_blank" rel="noreferrer" style="color: #1877f2; font-weight: 600;">Profil Facebook →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom rules -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-text">
+          &copy; 2026 Kan-Pol Usługi Transportowe HDS | Gmina Sokołów Małopolski. Wszelkie prawa zastrzeżone.
+        </div>
+        <div class="footer-bottom-text" style="color: var(--navy-light);">
+          Professional Heavy Logistics System
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- =========================================================================
+       VANILLA JAVASCRIPT CONTROLLERS
+       ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // -----------------------------------------------------------------------
+      // MOBILE HAMBURGER TOGGLE MENU
+      // -----------------------------------------------------------------------
+      const menuTrigger = document.getElementById('mobile-menu-trigger');
+      const navDropdown = document.getElementById('mobile-navigation-dropdown');
+      
+      menuTrigger.addEventListener('click', () => {
+        const isActive = menuTrigger.classList.toggle('active');
+        navDropdown.classList.toggle('active', isActive);
+      });
+
+      // Close mobile dropdown when a navigation link is clicked
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          menuTrigger.classList.remove('active');
+          navDropdown.classList.remove('active');
+        });
+      });
+
+
+      // -----------------------------------------------------------------------
+      // INTERSECTION OBSERVER FOR SLIDE-INS & FADES
+      // -----------------------------------------------------------------------
+      // Opt-out easily if user browser has requested reduced motion
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              // Stop observing once element is animated in
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px' // triggers slightly before entering full viewport frame
+        });
+
+        revealElements.forEach(elem => {
+          revealObserver.observe(elem);
+        });
+      } else {
+        // Fallback for prefers-reduced-motion: simply trigger all immediately active
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+      }
+
+
+      // -----------------------------------------------------------------------
+      // STAT COUNTER ANIMATION CONTROLLER (VANILLA JS)
+      // -----------------------------------------------------------------------
+      const counters = document.querySelectorAll('.count');
+      const statSection = document.getElementById('hero'); // Triggers in Hero right away
+      
+      const animateCounter = (counter) => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const isDecimal = target % 1 !== 0;
+        const duration = 1800; // total duration in milliseconds
+        const startTime = performance.now();
+
+        const updateCount = (currentTime) => {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          // Technical ease-out-cubic motion math
+          const easeProgress = 1 - Math.pow(1 - progress, 3);
+          const currentVal = easeProgress * target;
+
+          if (isDecimal) {
+            counter.innerText = currentVal.toFixed(1).replace('.', ',');
+          } else {
+            counter.innerText = Math.floor(currentVal);
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            // Anchor strictly on precise target value
+            counter.innerText = isDecimal ? target.toString().replace('.', ',') : target;
+          }
+        };
+
+        requestAnimationFrame(updateCount);
+      };
+
+      // Hook Observer on counters section or simply animate immediately since it is in Hero section
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Delay slightly for dramatic introduction effect after loading
+        setTimeout(() => {
+          counters.forEach(counter => animateCounter(counter));
+        }, 300);
+      } else {
+        counters.forEach(counter => {
+          counter.innerText = counter.getAttribute('data-target').replace('.', ',');
+        });
+      }
+
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Kan-Pol Transport HDS",
+  "description": "Profesjonalne usługi transportowe i HDS z Sokołowa Małopolskiego. Naczepy, platformy i pojazdy z żurawiem HDS o udźwigu do 4.5 tony i ładowności do 26 ton.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
